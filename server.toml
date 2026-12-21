@@ -1,0 +1,21 @@
+# RustHTTPd メイン設定ファイル (Nginx風の明快なグローバル設定)
+listen = "127.0.0.1:8080"
+root = "site"
+index = "index.html"
+workers = 4
+access_log = true
+keepalive_timeout_secs = 65
+max_keepalive_requests = 10000
+
+# インメモリキャッシュ設定 (静的ファイル + .rws.toml のキャッシュTTL)
+cache_ttl_ms = 2000
+max_cache_file_bytes = 2097152
+
+# Apacheの .htaccess に相当するディレクトリ単位の動的設定を有効化
+allow_dir_config = true
+dir_config_filename = ".rws.toml"
+
+# 全レスポンスに付与するグローバルヘッダー
+[headers]
+X-Powered-By = "RustHTTPd (Apache x Nginx Hybrid)"
+X-Content-Type-Options = "nosniff"

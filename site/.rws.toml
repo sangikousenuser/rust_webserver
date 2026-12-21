@@ -1,0 +1,12 @@
+# Apache の .htaccess に相当するディレクトリ単位の動的設定ファイル
+# サーバー再起動なしで自動反映され、メモリキャッシュされるため高速に動作します。
+cache_control = "public, max-age=60"
+deny_files = ["*.bak", "*.secret", ".env"]
+
+[headers]
+X-Dir-Config = "active"
+X-Frame-Options = "SAMEORIGIN"
+
+[redirects."/old-home"]
+to = "/"
+status = 301
